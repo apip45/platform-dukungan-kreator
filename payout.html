@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DukungKamu | Cairkan Dana</title>
+    <meta name="description" content="Form pencairan dana ke e-wallet kreator." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body class="page-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">DK</div>
+          <div>
+            <p class="brand-name">DukungKamu</p>
+            <p class="brand-tagline">Cairkan dana</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-outline btn-small" href="dashboard.html">Dashboard</a>
+          <a class="btn btn-outline btn-small" href="home.html">Home</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content centered payout-page">
+      <main class="card card-lg payout-card">
+        <div class="card-header">
+          <p class="eyebrow">Cairkan Dana</p>
+          <h1 class="card-title">Pencairan ke E-Wallet</h1>
+          <p class="text-muted">Pilih metode e-wallet dan masukkan nomor akun.</p>
+        </div>
+
+        <div class="card card-sm">
+          <p class="small text-muted">Saldo tersedia</p>
+          <p id="currentBalance" class="balance-value">Rp0</p>
+        </div>
+
+        <form id="payoutForm" class="form">
+          <div>
+            <p class="label">Metode E-Wallet</p>
+            <div class="radio-grid">
+              <label class="radio-card">
+                <input type="radio" name="walletMethod" value="GoPay" checked />
+                GoPay
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="walletMethod" value="Dana" />
+                Dana
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="walletMethod" value="OVO" />
+                OVO
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="walletNumber">Nomor E-Wallet</label>
+            <input
+              id="walletNumber"
+              type="text"
+              inputmode="numeric"
+              placeholder="08xxxxxxxxxx"
+              class="input"
+              required
+            />
+          </div>
+          <div>
+            <label class="label" for="withdrawAmount">Nominal Pencairan</label>
+            <input
+              id="withdrawAmount"
+              type="number"
+              min="1000"
+              step="1000"
+              placeholder="50000"
+              class="input"
+              required
+            />
+            <p class="small text-muted">Nominal tidak boleh melebihi saldo tersedia.</p>
+          </div>
+          <button type="submit" class="btn btn-primary">Ajukan Pencairan</button>
+          <a class="btn btn-outline" href="dashboard.html">Kembali ke Dashboard</a>
+        </form>
+      </main>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/payout.js"></script>
+  </body>
+</html>

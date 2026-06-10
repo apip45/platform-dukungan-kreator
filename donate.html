@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DukungKamu | Donasi</title>
+    <meta name="description" content="Halaman dukungan publik kreator demo." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body class="page-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">DK</div>
+          <div>
+            <p class="brand-name">DukungKamu</p>
+            <p class="brand-tagline">Halaman donasi</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-outline btn-small" href="donate-entry.html">Ganti Kreator</a>
+          <a class="btn btn-outline btn-small" href="home.html">Home</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content centered donate-page">
+      <main class="card card-lg donate-card">
+      <div class="profile">
+        <div class="avatar">KD</div>
+        <div>
+          <p class="eyebrow">Profil kreator</p>
+          <h1 id="creatorName" class="card-title">Kreator Demo</h1>
+          <p id="creatorHandle" class="small text-muted">@kreator1</p>
+          <p class="text-muted">
+            Bantu aku beli kopi biar kuat live streaming tiap malam!
+          </p>
+        </div>
+      </div>
+
+      <form id="donationForm" class="form">
+        <div>
+          <label class="label" for="donorName">Nama Pengirim</label>
+          <input id="donorName" type="text" placeholder="Budi" class="input" />
+        </div>
+        <div>
+          <label class="label" for="donationAmount">Jumlah Dukungan</label>
+          <input
+            id="donationAmount"
+            type="number"
+            min="1000"
+            step="1000"
+            placeholder="50000"
+            class="input"
+          />
+          <div class="amount-row">
+            <button type="button" data-amount="10000" class="amount-chip">Rp10.000</button>
+            <button type="button" data-amount="25000" class="amount-chip">Rp25.000</button>
+            <button type="button" data-amount="50000" class="amount-chip">Rp50.000</button>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="donationMessage">Pesan Dukungan</label>
+          <textarea
+            id="donationMessage"
+            rows="3"
+            placeholder="Mantap bgt kontennya!"
+            class="textarea"
+          ></textarea>
+        </div>
+
+        <div>
+          <p class="label">Metode Pembayaran</p>
+          <div class="radio-grid">
+            <label class="radio-card">
+              <input type="radio" name="paymentMethod" value="QRIS" checked />
+              QRIS
+            </label>
+          </div>
+        </div>
+
+        <button id="openPaymentModal" type="button" class="btn btn-primary">
+          Lanjutkan
+        </button>
+      </form>
+      </main>
+    </div>
+
+    <div id="paymentModal" class="modal hidden">
+      <div class="card card-lg modal-card">
+        <div class="link-row">
+          <div>
+            <p class="eyebrow">Gateway Pembayaran</p>
+            <h2 class="modal-title">Scan QR untuk membayar</h2>
+          </div>
+          <button id="closeModal" class="modal-close">&times;</button>
+        </div>
+
+        <div class="qr-frame section">
+          <svg viewBox="0 0 120 120" class="chart">
+            <rect width="120" height="120" fill="#f1f5f9" rx="12" />
+            <rect x="12" y="12" width="26" height="26" fill="#0ea5e9" />
+            <rect x="82" y="12" width="26" height="26" fill="#0ea5e9" />
+            <rect x="12" y="82" width="26" height="26" fill="#0ea5e9" />
+            <rect x="50" y="50" width="8" height="8" fill="#f59e0b" />
+            <rect x="64" y="64" width="8" height="8" fill="#f59e0b" />
+            <rect x="70" y="28" width="10" height="10" fill="#94a3b8" />
+            <rect x="42" y="72" width="10" height="10" fill="#94a3b8" />
+            <rect x="32" y="40" width="6" height="6" fill="#94a3b8" />
+            <rect x="90" y="58" width="6" height="6" fill="#94a3b8" />
+          </svg>
+        </div>
+
+        <div class="section">
+          <p>Nama: <span id="modalName"></span></p>
+          <p>Nominal: <span id="modalAmount"></span></p>
+          <p>Metode: <span id="modalMethod"></span></p>
+        </div>
+
+        <button id="simulateSuccess" class="btn btn-accent section">
+          Bayar
+        </button>
+      </div>
+    </div>
+
+    <div id="successModal" class="modal hidden">
+      <div class="card card-lg modal-card">
+        <div class="link-row">
+          <div>
+            <p class="eyebrow">Pembayaran Berhasil</p>
+            <h2 class="modal-title">Dukungan Terkirim</h2>
+          </div>
+          <button id="closeSuccess" class="modal-close">&times;</button>
+        </div>
+        <div class="success-body section">
+          <div class="success-icon">✔</div>
+          <div>
+            <p class="success-title">Terima kasih sudah mendukung!</p>
+            <p class="text-muted">Dukungan kamu sudah masuk ke dashboard kreator.</p>
+          </div>
+        </div>
+        <div class="success-actions">
+          <button id="successOk" class="btn btn-primary">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/donate.js"></script>
+  </body>
+</html>

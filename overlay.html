@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DukungKamu | Overlay</title>
+    <meta name="description" content="Overlay alert dukungan untuk OBS." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body class="overlay-body">
+    <button id="toggleChroma" class="btn btn-outline btn-small overlay-toggle">
+      Toggle Chroma
+    </button>
+
+    <div id="overlayAlert" class="overlay-card">
+      <div class="alert-burst">
+        <div class="alert-icon">DK</div>
+      </div>
+      <div>
+        <p class="small text-muted">DukungKamu Alert</p>
+        <h2 class="card-title blink-text">
+          <span id="alertDonorName">Donatur</span> baru saja mendukung sebesar
+          <span id="alertDonationAmount">Rp0</span>!
+        </h2>
+        <p id="alertMessage" class="small message"></p>
+      </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/overlay.js"></script>
+  </body>
+</html>

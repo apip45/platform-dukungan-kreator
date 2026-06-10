@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DukungKamu | Cari Kreator</title>
+    <meta name="description" content="Masukkan username kreator sebelum mengirim donasi." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body class="page-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">DK</div>
+          <div>
+            <p class="brand-name">DukungKamu</p>
+            <p class="brand-tagline">Cari kreator</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-outline btn-small" href="home.html">Home</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content centered entry-page">
+      <main class="card card-lg entry-card">
+        <div class="card-header">
+          <p class="eyebrow">Kirim Donasi</p>
+          <h1 class="card-title">Cari Kreator</h1>
+          <p class="text-muted">Masukkan username kreator untuk melanjutkan.</p>
+        </div>
+
+        <form id="donateEntryForm" class="form">
+          <div>
+            <label class="label" for="creatorUsername">Username Kreator</label>
+            <input
+              id="creatorUsername"
+              type="text"
+              placeholder="kreator1"
+              class="input"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Lanjut ke Donasi</button>
+          <a class="btn btn-outline" href="home.html">Kembali ke Home</a>
+          <p class="small text-muted">Contoh username demo: kreator1</p>
+        </form>
+      </main>
+    </div>
+
+    <script src="assets/js/donate-entry.js"></script>
+  </body>
+</html>

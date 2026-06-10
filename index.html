@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DukungKamu | Auth</title>
+    <meta name="description" content="DukungKamu - Platform monetisasi dan crowdfunding kreator." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <div class="auth-simple">
+      <section class="auth-panel">
+        <div class="card card-lg auth-card">
+          <div class="card-header">
+            <p class="eyebrow">DukungKamu</p>
+            <h2 class="card-title">Masuk ke ruang kreator</h2>
+          </div>
+
+          <div class="tab-group">
+            <button id="tabLogin" type="button" class="tab is-active">Login</button>
+            <button id="tabRegister" type="button" class="tab">Register</button>
+          </div>
+
+          <form id="loginForm" class="form">
+            <div>
+              <label class="label" for="loginEmail">Email / Username</label>
+              <input
+                id="loginEmail"
+                type="text"
+                placeholder="kreator@demo.com"
+                class="input"
+                autocomplete="username"
+                required
+              />
+            </div>
+            <div>
+              <label class="label" for="loginPassword">Password</label>
+              <input
+                id="loginPassword"
+                type="password"
+                placeholder="Masukkan password"
+                class="input"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary">
+              Masuk ke Home
+            </button>
+            <p class="small text-muted">Demo login: kreator@demo.com / 123456</p>
+          </form>
+
+          <form id="registerForm" class="form hidden">
+            <div>
+              <label class="label">Nama Lengkap</label>
+              <input
+                type="text"
+                placeholder="Nama kreator"
+                class="input"
+                required
+              />
+            </div>
+            <div>
+              <label class="label">Email</label>
+              <input
+                type="email"
+                placeholder="nama@email.com"
+                class="input"
+                required
+              />
+            </div>
+            <div>
+              <label class="label">Password</label>
+              <input
+                type="password"
+                placeholder="Buat password"
+                class="input"
+                required
+              />
+            </div>
+            <div>
+              <label class="label">Custom Username</label>
+              <input
+                type="text"
+                placeholder="dukungkamu.com/username"
+                class="input"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-accent">
+              Daftar Akun Baru
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/auth.js"></script>
+  </body>
+</html>

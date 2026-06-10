@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DukungKamu | Dashboard</title>
+    <meta name="description" content="Dashboard kreator DukungKamu." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body class="page-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">DK</div>
+          <div>
+            <p class="brand-name">DukungKamu</p>
+            <p class="brand-tagline">Creator Console</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-outline btn-small" href="home.html">Home</a>
+          <a class="btn btn-outline btn-small" href="index.html">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="dashboard">
+        <aside class="sidebar">
+          <div class="card card-md sidebar-card">
+            <div class="brand">
+              <div class="brand-mark">DK</div>
+              <div>
+                <p class="brand-name">DukungKamu</p>
+                <p class="brand-tagline">Creator Console</p>
+              </div>
+            </div>
+
+            <nav class="nav">
+              <a class="nav-link" href="home.html">Home</a>
+              <a class="nav-link active" href="dashboard.html">Dashboard</a>
+              <a class="nav-link" href="overlay.html" target="_blank">Overlay Settings</a>
+              <a class="nav-link" href="index.html">Logout</a>
+            </nav>
+          </div>
+        </aside>
+
+        <main class="main">
+        <header class="header">
+          <div>
+            <p class="small text-muted">Selamat datang kembali</p>
+            <h1 class="card-title">Kreator Demo</h1>
+          </div>
+        </header>
+
+        <section class="section grid grid-2-1">
+          <div class="card card-md">
+            <p class="eyebrow">Total Saldo</p>
+            <p id="balanceValue" class="balance-value">Rp0</p>
+            <p class="small text-muted">Update otomatis dari dukungan baru.</p>
+            <div class="card-actions">
+              <button id="withdrawBtn" class="btn btn-primary">Cairkan Dana</button>
+            </div>
+          </div>
+
+          <div class="card card-md">
+            <p class="eyebrow">Weekly Stats</p>
+            <div class="stats-list">
+              <div class="stat-item">
+                <span>Total dukungan (minggu ini)</span>
+                <span class="stat-value">Rp225.000</span>
+              </div>
+              <div class="stat-item">
+                <span>Total dukungan masuk</span>
+                <span class="stat-value">7 kali</span>
+              </div>
+            </div>
+            <p class="small text-muted">Lonjakan 18% dibanding minggu lalu.</p>
+          </div>
+        </section>
+
+        <section class="section grid grid-2-1">
+          <div class="card card-md">
+            <div class="link-row">
+              <div>
+                <p class="eyebrow">Link Donasi</p>
+                <p class="small text-muted">Gunakan link ini untuk mengundang fans.</p>
+              </div>
+              <a id="openDonateLink" href="donate.html?user=kreator1" target="_blank" class="btn btn-outline btn-small">
+                Buka Donasi
+              </a>
+            </div>
+            <div class="input-row">
+              <input
+                id="donationLinkInput"
+                type="text"
+                value="dukungkamu.com/kreator1"
+                class="input"
+                readonly
+              />
+              <button id="copyLinkBtn" class="btn btn-primary">Copy Link</button>
+            </div>
+          </div>
+
+          <div class="card card-md">
+            <p class="eyebrow">Realtime Pulse</p>
+            <div class="metric-list">
+              <div class="metric-item">
+                <span>Notifikasi overlay</span>
+                <span class="tag tag-success">Aktif</span>
+              </div>
+              <div class="metric-item">
+                <span>Durasi alert</span>
+                <span>6 detik</span>
+              </div>
+              <div class="metric-item">
+                <span>Mode pembayaran</span>
+                <span>E-Wallet</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="header">
+            <div>
+              <p class="eyebrow">Riwayat Dukungan</p>
+              <h2 class="card-title">Transaksi terbaru</h2>
+            </div>
+          </div>
+
+          <div class="card card-md table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Nama Donatur</th>
+                  <th>Nominal</th>
+                  <th>Pesan</th>
+                  <th>Waktu</th>
+                </tr>
+              </thead>
+              <tbody id="donationTableBody"></tbody>
+            </table>
+            <div id="emptyState" class="hidden small text-muted section">
+              Belum ada dukungan. Ajak fans mengirim dukungan pertamamu.
+            </div>
+          </div>
+        </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+  </body>
+</html>
